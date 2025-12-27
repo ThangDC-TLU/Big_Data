@@ -1,0 +1,145 @@
+hadoop jar "C:/hadoop-3.3.0/share/hadoop/tools/lib/hadoop-streaming-3.3.0.jar" ^
+  -D mapreduce.job.name="ZIM_Final_Production" ^
+  -D mapreduce.job.running.map.limit=1 ^
+  -D mapreduce.map.memory.mb=4096 ^
+  -D mapreduce.map.java.opts="-Xmx6144m" ^
+  -D mapreduce.map.env="PYTHONPATH=C:\Users\lonovo\AppData\Local\Programs\Python\Python311\Lib\site-packages" ^
+  -files "mapper.py,reducer.py,zim_encoder.py,zim_model.onnx" ^
+  -input "/hadoop/input_shard_manifest/manifest_shards.txt" ^
+  -output "/hadoop/zim_feature_output/result_v1" ^
+  -mapper "C:/Users/lonovo/AppData/Local/Programs/Python/Python311/python.exe mapper.py" ^
+  -reducer "C:/Users/lonovo/AppData/Local/Programs/Python/Python311/python.exe reducer.py"
+
+echo /hadoop/image_shards/shard_test.tar | "C:\Users\lonovo\AppData\Local\Programs\Python\Python311\python.exe" mapper.py | "C:\Users\lonovo\AppData\Local\Programs\Python\Python311\python.exe" reducer.py
+
+hdfs dfs -rm -r /hadoop/zim_feature_output
+
+hadoop jar "C:/hadoop-3.3.0/share/hadoop/tools/lib/hadoop-streaming-3.3.0.jar" ^
+  -D mapreduce.job.name="ZIM_Optimized_Test" ^
+  -D mapreduce.job.running.map.limit=1 ^  
+  -D mapreduce.map.memory.mb=4096 ^       
+  -D mapreduce.map.java.opts="-Xmx3072m" ^
+  -D mapreduce.map.env="PYTHONPATH=C:\Users\lonovo\AppData\Local\Programs\Python\Python311\Lib\site-packages" ^
+  -files "mapper.py,reducer.py,zim_encoder.py,zim_model.onnx" ^
+  -input "/hadoop/input_shard_manifest/manifest_shards.txt" ^
+  -output "/hadoop/zim_feature_output/result_v2" ^
+  -mapper "python mapper.py" ^
+  -reducer "python reducer.py"
+
+
+hadoop jar "C:/hadoop-3.3.0/share/hadoop/tools/lib/hadoop-streaming-3.3.0.jar" ^
+  -D mapreduce.job.name="ZIM_ViT_B_Final" ^
+  -D mapreduce.job.reduces=1 ^
+  -D mapreduce.map.memory.mb=7168 ^
+  -D mapreduce.map.java.opts="-Xmx5120m" ^
+  -D mapreduce.reduce.memory.mb=7168 ^
+  -D mapreduce.reduce.java.opts="-Xmx5120m" ^
+  -D mapreduce.task.timeout=3600000 ^
+  -D mapreduce.map.env="PYTHONPATH=C:\Users\lonovo\AppData\Local\Programs\Python\Python311\Lib\site-packages;C:\PythonLibs" ^
+  -D mapreduce.reduce.env="PYTHONPATH=C:\Users\lonovo\AppData\Local\Programs\Python\Python311\Lib\site-packages;C:\PythonLibs" ^
+  -files "mapper.py,reducer.py,zim_encoder.py,zim_model.onnx" ^
+  -input "/hadoop/input_shard_manifest/manifest_shards.txt" ^
+  -output "/hadoop/zim_feature_output/result_v1" ^
+  -mapper "C:/Users/lonovo/AppData/Local/Programs/Python/Python311/python.exe mapper.py" ^
+  -reducer "C:/Users/lonovo/AppData/Local/Programs/Python/Python311/python.exe reducer.py"
+
+
+D:\Hoc_ki_7\Phan_tich_du_lieu_lon\Code\ZIM\mapreduce>hadoop jar "C:/hadoop-3.3.0/share/hadoop/tools/lib/hadoop-streaming-3.3.0.jar" ^
+More?   -D mapreduce.job.name="ZIM_ViT_B_Final" ^
+More?   -D mapreduce.job.reduces=1 ^
+More?   -D mapreduce.map.memory.mb=7168 ^
+More?   -D mapreduce.map.java.opts="-Xmx5120m" ^
+More?   -D mapreduce.reduce.memory.mb=7168 ^
+More?   -D mapreduce.reduce.java.opts="-Xmx5120m" ^
+More?   -D mapreduce.task.timeout=3600000 ^
+More?   -D mapreduce.map.env="PYTHONPATH=C:\Users\lonovo\AppData\Local\Programs\Python\Python311\Lib\site-packages;C:\PythonLibs" ^
+More?   -D mapreduce.reduce.env="PYTHONPATH=C:\Users\lonovo\AppData\Local\Programs\Python\Python311\Lib\site-packages;C:\PythonLibs" ^
+More?   -files "mapper.py,reducer.py,zim_encoder.py,zim_model.onnx" ^
+More?   -input "/hadoop/input_shard_manifest/manifest_shards.txt" ^
+More?   -output "/hadoop/zim_feature_output/result_v1" ^
+More?   -mapper "C:/Users/lonovo/AppData/Local/Programs/Python/Python311/python.exe mapper.py" ^
+More?   -reducer "C:/Users/lonovo/AppData/Local/Programs/Python/Python311/python.exe reducer.py"
+packageJobJar: [/C:/Users/lonovo/AppData/Local/Temp/hadoop-unjar3836106046022250196/] [] C:\Users\lonovo\AppData\Local\Temp\streamjob2376743726289021669.jar tmpDir=null
+2025-12-27 21:54:17,388 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at /0.0.0.0:8032
+2025-12-27 21:54:17,587 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at /0.0.0.0:8032
+2025-12-27 21:54:18,210 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/lonovo/.staging/job_1766847215424_0001
+2025-12-27 21:54:22,003 INFO mapred.FileInputFormat: Total input files to process : 1
+2025-12-27 21:54:22,075 INFO mapreduce.JobSubmitter: number of splits:2
+2025-12-27 21:54:22,208 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1766847215424_0001
+2025-12-27 21:54:22,209 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2025-12-27 21:54:22,402 INFO conf.Configuration: resource-types.xml not found
+2025-12-27 21:54:22,403 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2025-12-27 21:54:22,859 INFO impl.YarnClientImpl: Submitted application application_1766847215424_0001
+2025-12-27 21:54:22,898 INFO mapreduce.Job: The url to track the job: http://CaoThang:8088/proxy/application_1766847215424_0001/
+2025-12-27 21:54:22,901 INFO mapreduce.Job: Running job: job_1766847215424_0001
+2025-12-27 21:54:34,095 INFO mapreduce.Job: Job job_1766847215424_0001 running in uber mode : false
+2025-12-27 21:54:34,096 INFO mapreduce.Job:  map 0% reduce 0%
+2025-12-27 21:55:52,433 INFO mapreduce.Job:  map 33% reduce 0%
+2025-12-27 22:13:30,714 INFO mapreduce.Job:  map 50% reduce 0%
+2025-12-27 22:14:46,842 INFO mapreduce.Job:  map 83% reduce 0%
+2025-12-27 22:32:19,409 INFO mapreduce.Job:  map 100% reduce 0%
+2025-12-27 22:33:37,147 INFO mapreduce.Job:  map 100% reduce 100%
+2025-12-27 22:33:38,169 INFO mapreduce.Job: Job job_1766847215424_0001 completed successfully
+2025-12-27 22:33:38,554 INFO mapreduce.Job: Counters: 55
+        File System Counters
+                FILE: Number of bytes read=966
+                FILE: Number of bytes written=813332
+                FILE: Number of read operations=0
+                FILE: Number of large read operations=0
+                FILE: Number of write operations=0
+                HDFS: Number of bytes read=1289
+                HDFS: Number of bytes written=14112
+                HDFS: Number of read operations=11
+                HDFS: Number of large read operations=0
+                HDFS: Number of write operations=2
+                HDFS: Number of bytes read erasure-coded=0
+        Job Counters
+                Killed map tasks=1
+                Launched map tasks=2
+                Launched reduce tasks=1
+                Data-local map tasks=2
+                Total time spent by all maps in occupied slots (ms)=15837339
+                Total time spent by all reduces in occupied slots (ms)=536865
+                Total time spent by all map tasks (ms)=2262477
+                Total time spent by all reduce tasks (ms)=76695
+                Total vcore-milliseconds taken by all map tasks=2262477
+                Total vcore-milliseconds taken by all reduce tasks=76695
+                Total megabyte-milliseconds taken by all map tasks=16217435136
+                Total megabyte-milliseconds taken by all reduce tasks=549749760
+        Map-Reduce Framework
+                Map input records=20
+                Map output records=20
+                Map output bytes=920
+                Map output materialized bytes=972
+                Input split bytes=242
+                Combine input records=0
+                Combine output records=0
+                Reduce input groups=1
+                Reduce shuffle bytes=972
+                Reduce input records=20
+                Reduce output records=214
+                Spilled Records=40
+                Shuffled Maps =2
+                Failed Shuffles=0
+                Merged Map outputs=2
+                GC time elapsed (ms)=119
+                CPU time spent (ms)=784051
+                Physical memory (bytes) snapshot=327004160
+                Virtual memory (bytes) snapshot=1803849728
+                Total committed heap usage (bytes)=812122112
+                Peak Map Physical memory (bytes)=5759934464
+                Peak Map Virtual memory (bytes)=21719113728
+                Peak Reduce Physical memory (bytes)=2099777536
+                Peak Reduce Virtual memory (bytes)=3055755264
+        Shuffle Errors
+                BAD_ID=0
+                CONNECTION=0
+                IO_ERROR=0
+                WRONG_LENGTH=0
+                WRONG_MAP=0
+                WRONG_REDUCE=0
+        File Input Format Counters
+                Bytes Read=1047
+        File Output Format Counters
+                Bytes Written=14112
+2025-12-27 22:33:38,556 INFO streaming.StreamJob: Output directory: /hadoop/zim_feature_output/result_v1
